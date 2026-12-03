@@ -30,12 +30,12 @@ El movimiento también es marca: la misma interfaz se siente seria o juguetona s
 
 - **Principios** (2-3, derivados de los atributos): p. ej. *precisa* → movimientos cortos y sin rebote; *juguetona* → muelles con algo de rebote.
 - **Duraciones y curvas** como tokens (`brand.json → motion.durations`, `motion.easing` como cubic-bezier). Punto de partida de interfaz: 150 ms (microinteracciones), 250 ms (entradas), 400 ms (transiciones grandes); salida un poco más rápida que la entrada. Respetar `prefers-reduced-motion`.
-- **Animación del logo** (opcional): idea en una frase, 1-2 s en interfaz o carga, hasta ~3 s en el cierre de un vídeo. Se hace con `visual-media` → `hyperframes` en la fase 11, partiendo de las capas del SVG.
+- **Animación del logo:** idea en una frase, 1-2 s en interfaz o carga, hasta ~3 s en el cierre de un vídeo. Se aprueban aquí 2-3 ideas con un fotograma clave cada una; se construye en la fase 12 como el *sting* del paquete y como cierre del vídeo promocional (`promo-video.md`), partiendo de las capas del SVG.
 - Las skills `animate` y `apple-design` sirven para afinar el movimiento de interfaz.
 
 ## Sonido (opcional)
 
-Si la marca vive en vídeo o en una app con sonidos: un logo sonoro o una paleta de sonidos de interfaz. Se buscan opciones con licencia (ver `visual-media` → `references/resources.md`).
+Toda marca tiene al menos un vídeo (fase 12), así que se pregunta aquí si quiere un **logo sonoro** (1-2 s, para el cierre del vídeo y el sting) y, si es una app con sonidos, una paleta de sonidos de interfaz. Si se aplaza, la fase 12 lo vuelve a proponer. Se buscan opciones con licencia (ver `visual-media` → `references/resources.md`).
 
 ## Puerta
 

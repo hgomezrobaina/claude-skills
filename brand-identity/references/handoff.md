@@ -66,8 +66,8 @@ Rutas relativas a la carpeta de la marca. Los campos opcionales pueden omitirse;
 ## Cierre
 
 1. `README.md` al día: qué es cada carpeta, comandos para regenerar, y el **registro de decisiones** con fecha y porqué (fases 1-10).
-2. Ofrece, sin hacerlo por defecto:
-   - **animación del logo** y/o **vídeo de presentación de la marca** → `visual-media` (que deriva a `hyperframes`);
+2. Pasa a la **fase 12, el vídeo promocional** (`promo-video.md`). No se ofrece: va incluido en todos los alcances. El traspaso no se da por cerrado hasta que `frame.md`, las fuentes locales y los logos finales están listos, porque el vídeo sale de ellos.
+3. Ofrece, sin hacerlo por defecto:
    - **diagrama de la plataforma de marca** para el equipo → `excalidraw-diagram`;
    - publicar el manual como página compartible.
-3. Si la carpeta es un repo nuevo, `git init` y pregunta antes de crear un remoto o hacer push.
+4. Si la carpeta es un repo nuevo, `git init` y pregunta antes de crear un remoto o hacer push (los MP4 del vídeo, fuera de git salvo que el usuario decida usar Git LFS).

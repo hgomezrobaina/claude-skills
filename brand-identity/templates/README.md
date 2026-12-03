@@ -17,6 +17,7 @@ Identidad de marca de {{NOMBRE}}, creada con la skill `brand-identity`. **Fuente
 | 9 Aplicaciones (`applications/`) | pendiente | |
 | 10 Kit y manual (`exports/`, `guidelines/`) | pendiente | |
 | 11 Traspaso (`tokens/`, `frame.md`, `DESIGN.md`) | pendiente | |
+| 12 Vídeo promocional (`videos/<slug>-promo/`, `exports/video/`) | pendiente | |
 
 ## Comandos
 

@@ -77,6 +77,10 @@ export class DemoCaptions {
       }
 
       cy.document({ log: false }).then((doc) => {
+        this.overlay.keepPainting({ doc });
+      });
+
+      cy.document({ log: false }).then((doc) => {
         this.overlay.showCaption({ doc, id, text: caption.subtitle });
       });
     });
@@ -89,6 +93,9 @@ export class DemoCaptions {
       }
 
       cy.wait(DemoTiming.Hold, { log: false });
+      cy.then(() => {
+        this.overlay.stopPainting();
+      });
       cy.task(
         DemoTask.Mark,
         { id, kind: DemoMarkKind.End, readyAt: this.readyAt },

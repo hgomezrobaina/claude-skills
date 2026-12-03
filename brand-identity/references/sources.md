@@ -50,3 +50,19 @@ Consultadas al crear la skill (2026-11-27). Las especificaciones de plataformas 
 - Acquia, *The ultimate brand identity checklist*: https://acquia.com/blog/branding-checklist
 - Shopify, *Brand guidelines*: https://www.shopify.com/blog/brand-guidelines
 - Frontify, *The new dimension of brand guidelines*: https://www.frontify.com/en/new-dimension-of-brand-guidelines
+
+## Vídeo promocional (fase 12)
+Consultadas el 2026-11-30. Muchas son blogs de agencias o herramientas: sirven como práctica habitual, no como datos; las cifras de rendimiento que citan no se usan en el método.
+- Google, *About the ABCDs of effective video ads* (atención, marca, conexión, dirección; marca en los primeros 5 s): https://support.google.com/google-ads/answer/14783551
+- Think with Google, *Creative best practices for YouTube ads*: https://business.google.com/us/think/future-of-marketing/creative-best-practices-youtube-ads/
+- Atlassian, *Product launch video*: https://www.atlassian.com/blog/marketing/product-launch-video
+- Descript, *Product launch videos*: https://www.descript.com/blog/article/product-launch-videos
+- Vidpros, *Product Launch Video: 11 Examples and a Monday-to-Friday Build*: https://vidpros.com/product-launch-video/
+- Twine, *How to Brief a Video Team for a Product Launch Campaign*: https://www.twine.net/blog/how-to-brief-a-video-team-for-a-product-launch-campaign/
+- Casual Films, *Production 101: creative process* (concepto → guion → storyboard → montaje → revisiones): https://www.casualfilms.com/production-101-creative-process
+- Dropbox Design, *The making of a 1-minute Dropbox video*: https://medium.com/dropbox-design/the-making-of-a-1-minute-dropbox-video-c0e909d98fc3
+- Descript, *The 10 best video cuts every pro editor should know*: https://www.descript.com/blog/article/learn-the-10-best-video-cuts-every-pro-editor-should-know
+- Storyblocks, *Film editing techniques*: https://www.storyblocks.com/resources/tutorials/film-editing-techniques
+- PMG, *6-second video best practices*: https://www.pmg.com/blog/6-second-video-best-practices
+- Avinash Kaushik, *A Modern Video Ads Playbook* (cortes de 6/15/30 s): https://www.kaushik.net/avinash/a-modern-video-ads-playbook-brand-impact/
+- Vidpros, *How to cut Facebook video ads that survive a silent feed scroll*: https://vidpros.com/facebook-video-ads/

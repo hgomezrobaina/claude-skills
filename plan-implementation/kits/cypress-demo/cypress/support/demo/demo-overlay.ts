@@ -70,11 +70,64 @@ interface ShowCaptionProps {
 export class DemoOverlay {
   private caption: CaptionState | null = null;
   private position: CursorPosition | null = null;
+  private painting = false;
+  private paintTimer: number | null = null;
+  private paintWin: Window | null = null;
 
   register(): void {
     Cypress.on("window:load", (win) => {
       this.mount({ doc: win.document });
+
+      if (this.painting) {
+        this.startTimer({ win });
+      }
     });
+  }
+
+  /**
+   * Mantiene la página repintándose (el subtítulo alterna una opacidad que no
+   * se nota). Electron solo entrega un fotograma al video cuando la pantalla
+   * cambia, y a veces no entrega el del contenido recién cargado: sin esto, un
+   * caso de solo lectura puede terminar su clip todavía en el skeleton de carga.
+   */
+  keepPainting({ doc }: DocProps): void {
+    this.painting = true;
+
+    if (doc.defaultView !== null) {
+      this.startTimer({ win: doc.defaultView });
+    }
+  }
+
+  stopPainting(): void {
+    this.painting = false;
+    this.clearTimer();
+  }
+
+  private startTimer({ win }: { win: Window }): void {
+    this.clearTimer();
+    let on = false;
+    this.paintWin = win;
+    this.paintTimer = win.setInterval(() => {
+      on = !on;
+      const element = win.document.getElementById(DemoDom.Caption);
+
+      if (element !== null) {
+        element.style.opacity = on ? "0.97" : "1";
+      }
+    }, 120);
+  }
+
+  private clearTimer(): void {
+    if (this.paintTimer !== null && this.paintWin !== null) {
+      try {
+        this.paintWin.clearInterval(this.paintTimer);
+      } catch {
+        // la ventana ya se cerró: no hay temporizador que parar
+      }
+    }
+
+    this.paintTimer = null;
+    this.paintWin = null;
   }
 
   mount({ doc }: DocProps): void {
