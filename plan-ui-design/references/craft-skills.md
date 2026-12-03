@@ -1,6 +1,6 @@
 # Skills de craft de interfaz: cuál se carga y para qué
 
-Son skills globales instaladas aparte (de `emilkowalski/skills`, `Nutlope/hallmark` y `benjitaylor/skills`). Cada una es un cuerpo de conocimiento sobre una pieza concreta del craft: movimiento, gestos, pulido de componentes, datos extremos, móvil, librerías. **Ninguna manda sobre el método ni sobre el sistema visual del repo.**
+Son skills globales instaladas aparte (de `emilkowalski/skills`, `Nutlope/hallmark`, `benjitaylor/skills` y `pbakaus/impeccable`). Cada una es un cuerpo de conocimiento sobre una pieza concreta del craft: movimiento, gestos, pulido de componentes, datos extremos, móvil, librerías. **Ninguna manda sobre el método ni sobre el sistema visual del repo.**
 
 ## Precedencia (extiende la de `ui-rules.md` § 0)
 
@@ -32,6 +32,11 @@ Una skill de craft llena el hueco que el repo no decide y explica *por qué* una
 | No se sabe cómo se llama el efecto que pidió el usuario | `animation-vocabulary` | El término exacto, para poder preguntar bien | — |
 | El proyecto usa Sonner para toasts | `ask-sonner` | Montaje, estilos, posicionamiento y los fallos típicos | — |
 | El usuario corrigió una decisión visual o de movimiento | `learn-taste` | El método para convertir la corrección en una regla **con su porqué** | Dónde la escribe: en este método la regla va al perfil del proyecto (`.claude/plans-profile.md` o la skill de proyecto) o al `DESIGN.md` del repo, y la corrección queda además como **Corrección** en el documento del spec. Nunca se edita una skill global |
+| Hay que llenar la columna **error** de la matriz de estados (red caída, timeout, 400/401/403/404/500, validación, permiso, límite de peticiones, operaciones simultáneas) o revisar traducciones largas | `impeccable harden` (`impeccable/reference/harden.md`) | Su checklist de fallos de red, de API, de permisos y de i18n, que complementa los extremos de contenido de `break-ui` | Cambiar el componente en el acto: cada caso entra como **celda de la matriz de estados y fila de la matriz end-to-end** |
+| Se escriben textos nuevos de interfaz: etiquetas, errores, estados vacíos, confirmaciones | `impeccable clarify` (`impeccable/reference/clarify.md`) | La jerarquía del mensaje (el dato que el usuario necesita ya → la acción siguiente → la consecuencia) y la lista de defectos (jerga, etiquetas vagas, términos inconsistentes, texto que no entra traducido) | Tocar textos que ya existen fuera del alcance, o cambiar un término del dominio sin preguntar. Los textos siguen saliendo del sistema de traducción del proyecto |
+| Pasada final de calidad de una pantalla antes de dar su sección por terminada | `impeccable polish` (`impeccable/reference/polish.md`) | La clasificación de cada desvío (falta un token / implementación suelta que debería usar un componente compartido / desajuste de concepto / defecto local) y arreglarlo en el nivel más estrecho correcto | Rediseño encubierto (su propia regla lo prohíbe). Lo que pida cambiar un componente compartido sigue `ui-findings.md` § "Tocar un componente compartido" |
+| Al cerrar: auditoría técnica de las pantallas del diff | `impeccable audit` (`impeccable/reference/audit.md`) | Las cinco dimensiones con puntaje 0–4 (accesibilidad, rendimiento, temas, adaptación a pantallas, antipatrones), como entrada extra del `/code-review` de cierre | Guardar el informe con `audit-storage`, y su "qué comando correr después": cada hallazgo real se corrige o va a `pending-items.md` con su prueba |
+| Al cerrar: crítica de UX de una pantalla nueva o rediseñada (no de un ajuste chico) | `impeccable critique` (`impeccable/reference/critique.md`) | La evaluación heurística con puntaje, las personas recorriendo la acción principal y las dos evaluaciones aisladas en subagentes | Guardar el snapshot con `critique-storage` y el overlay en el navegador. Sus preguntas finales se reemplazan por la parada normal de la sección |
 | El usuario pide ver varias direcciones visuales genuinamente distintas | `prototype` | El arnés de variantes y cómo se promueve la elegida | Usarlo por defecto: en una app con sistema propio, la regla 0 ya decidió casi todo. Es la excepción, y la pide el usuario |
 
 ## Lo que queda fuera del producto: `hallmark` y `stageshow`
@@ -42,6 +47,17 @@ Las dos son para **superficies de marketing nuevas y autónomas**, no para panta
 - **`stageshow`** construye UI falsa y creíble para ilustrar (hero, tarjeta de feature, docs) con un cursor animado. Nada de lo que produce entra en la librería de componentes ni se reutiliza como componente real: es una ilustración.
 
 Si un plan parece necesitar una de las dos, **eso es una pregunta al usuario** (regla 1), no un camino que se toma solo. Y su floor nunca sustituye los tokens del repo: en una página que igual se publica desde el repo, la escala, la tipografía y el color siguen saliendo del proyecto salvo Decisión del usuario en contra.
+
+## `impeccable`: solo cinco subcomandos dentro de un plan
+
+`impeccable` es una skill de diseño completa (24 subcomandos). En un plan **solo entran `harden`, `clarify`, `polish`, `audit` y `critique`**, según la tabla de arriba. Se lee el `reference/*.md` de ese subcomando, no el menú de la skill. Su `reference/craft-floor.md` puede leerse antes de una edición de UI como chequeo extra, pero no reemplaza a `ui-rules.md`. *(Decisión del usuario, 2026-12-03.)*
+
+- **Modo.** Las pantallas del producto son siempre modo **Operate**: precisión y contención, patrones que el usuario ya conoce. Nunca Persuade ni Experience.
+- **Fuera de las pantallas del producto**, igual que `hallmark`: `bolder`, `overdrive`, `delight`, `colorize`, `quieter`, `distill`, `typeset`, `layout`, `animate` (para movimiento manda `animate` de esta tabla), `onboard`, `adapt`, `optimize`, `shape`, `craft`, `extract`, `live` y `generate`. Si un plan parece necesitar uno, es una **pregunta al usuario**.
+- **No escribe contexto en el repo.** No se corren `init`, `document`, `doctor` ni `foundations`, porque crearían `PRODUCT.md`, `DESIGN.md` o `.impeccable/`. El sistema del repo se levanta con `ui-evidence.md`, no con `impeccable context`. Si su lanzador falla, se sigue con su modo *Launcher unavailable* (leer los archivos a mano), sin reintentar.
+- **Sin persistir.** No se corren `audit-storage`, `critique-storage` ni el overlay del navegador. Si algún comando igual crea `.impeccable/` en el repo, se avisa al usuario y no se commitea.
+- **Sin hook.** `/impeccable hooks on` no se activa desde un plan.
+- **Sus valores no son literales.** Como en el resto de esta tabla: un color, una medida o una curva que proponga entra como token del tema.
 
 ## Cómo se cita en los documentos
 
