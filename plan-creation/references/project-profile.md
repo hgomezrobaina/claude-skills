@@ -9,7 +9,7 @@ Cuando no había perfil, ofrécele al usuario guardarlo en `.claude/plans-profil
 | Campo | Cómo se obtiene |
 |---|---|
 | Forma del workspace | Repo único o lista de repos hermanos, con qué hace cada uno |
-| Dónde viven los specs | `docs/specs/<pending\|in-progress\|finished>/<slug>/` del repo, o de la raíz cuando el plan cruza repos (salvo que el perfil declare otra organización) |
+| Dónde viven los specs | `docs/specs/<pending/<nivel>\|in-progress\|finished>/<orden>-<slug>/` del repo, o de la raíz cuando el plan cruza repos (salvo que el perfil declare otra organización) |
 | Idioma de los specs | El de la prosa de los specs existentes; si no hay, decisión del usuario. No cubre nombres: el `<slug>` del plan, los nombres de los tests y los mensajes de commit van siempre en inglés |
 | Comandos de verificación | Build, typecheck, lint y test **reales**, por repo, copiados de `package.json`/`Makefile`/etc. |
 | Framework end-to-end | Cuál, dónde vive, cómo se levanta el entorno, cómo se corre un spec suelto |
@@ -35,7 +35,7 @@ Cuando no había perfil, ofrécele al usuario guardarlo en `.claude/plans-profil
 - Workspace multi-repo en `<ruta>`; la raíz no es un repo git.
   - `<repo-a>` — <qué es> (`<comandos de verificación>`)
   - `<repo-b>` — <qué es> (`<comandos de verificación>`)
-- Specs: `<repo>/docs/specs/<pending|in-progress|finished>/<slug>/`; los que cruzan repos, en `docs/specs/<pending|in-progress|finished>/<slug>/` de la raíz.
+- Specs: `<repo>/docs/specs/<pending/<nivel>|in-progress|finished>/<orden>-<slug>/`; los que cruzan repos, en `docs/specs/<pending/<nivel>|in-progress|finished>/<orden>-<slug>/` de la raíz (nivel y orden: `references/spec-locations.md`).
 - Idioma de los specs: <idioma>.
 
 ## Pruebas

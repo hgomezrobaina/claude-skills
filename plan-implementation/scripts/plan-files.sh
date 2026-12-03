@@ -6,6 +6,11 @@
 #       Imprime la línea **Base:** (repo@sha de cada repo) para pegar en
 #       tasks.md, y avisa de cambios sin commitear preexistentes.
 #
+#   plan-files.sh next-slot <docs/specs>
+#       Imprime el prefijo de orden (4 dígitos) del próximo spec: el número más
+#       bajo que exista entre pending/<nivel>/, in-progress/ y finished/, menos 1
+#       (9999 si no hay ninguno). Un spec nuevo se crea como <prefijo>-<slug>.
+#
 # La raíz por defecto es el directorio actual. Los repos se descubren así:
 #   - si la raíz está dentro de un repo git, ese repo (su toplevel) es el único;
 #   - si no, cada carpeta hija de primer nivel que sea un repo git.
@@ -392,6 +397,17 @@ cmd_videos_check() {
   node "$DEMO_SCRIPT" check "$spec"
 }
 
+cmd_next_slot() {
+  local specs="${1:-}" min=10000 n d
+  [ -d "$specs" ] || { echo "Uso: $0 next-slot <docs/specs>" >&2; exit 1; }
+  while IFS= read -r d; do
+    n="$(basename "$d")"; n="${n%%-*}"
+    case "$n" in [0-9][0-9][0-9][0-9]) [ "$((10#$n))" -lt "$min" ] && min=$((10#$n)) ;; esac
+  done < <(find "$specs"/pending "$specs"/in-progress "$specs"/finished -mindepth 1 -maxdepth 2 -type d -regex '.*/[0-9][0-9][0-9][0-9]-[^/]*' 2>/dev/null)
+  [ "$min" -gt 1 ] || { echo "✗ se acabaron los prefijos: hay que ampliar el ancho" >&2; exit 1; }
+  printf '%04d\n' "$((min - 1))"
+}
+
 case "${1:-}" in
   base)            cmd_base "${2:-}" ;;
   diagrams)        cmd_diagrams "${2:-}" ;;
@@ -400,5 +416,6 @@ case "${1:-}" in
   demo-check)      cmd_demo_check "${2:-}" ;;
   videos)          shift; cmd_videos "$@" ;;
   videos-check)    cmd_videos_check "${2:-}" ;;
-  *)      echo "Uso: $0 base [raíz] | diagrams <spec> | diagrams-check <spec> | demo-install <frontend> [--force] | demo-check <frontend> | videos <spec> <frontend> [specs…] | videos-check <spec>" >&2; exit 1 ;;
+  next-slot)       cmd_next_slot "${2:-}" ;;
+  *)      echo "Uso: $0 base [raíz] | diagrams <spec> | diagrams-check <spec> | demo-install <frontend> [--force] | demo-check <frontend> | videos <spec> <frontend> [specs…] | videos-check <spec> | next-slot <docs/specs>" >&2; exit 1 ;;
 esac

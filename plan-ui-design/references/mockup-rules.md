@@ -17,6 +17,6 @@ Una maqueta estática que simula los estilos de la app para ver cómo quedaría 
 
 ## Después
 
-- La carpeta va en el spec (`docs/specs/<estado>/<slug>/mockup/`), se commitea con él y se mueve con él entre estados. No es un documento a aprobar.
+- La carpeta va en el spec (`docs/specs/<estado>/<orden>-<slug>/mockup/`), se commitea con él y se mueve con él entre estados. No es un documento a aprobar.
 - Se entrega al usuario (ruta absoluta del `index.html`) y se **itera con Edit** hasta que diga que está bien. Cada cambio visual que cambie lo decidido se refleja también en `design.md`, y cada ronda se commitea.
 - Solo con el visto bueno del usuario se escribe `tasks.md`.
