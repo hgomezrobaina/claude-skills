@@ -202,6 +202,13 @@ Cómo se registra:
 - **Al implementar:** si aparece un desvío que el diseño no tenía, **para, no lo escribas, y pregunta**. Luego anota la Decisión en `tasks.md`.
 - **Al cerrar cada tarea**, relee lo que escribiste contra esta regla y contra su referencia antes de marcarla `[x]`.
 
+**Comentarios de código: cortos (tomado de la skill `ponytail`, 2026-12-06).** El código dice el qué; el comentario solo dice el porqué que el código no puede mostrar, y en **una línea**.
+
+- Nada de bloques, JSDoc/docstrings que repiten la firma, banners, historia del cambio, referencias al plan o a la tarea (`// task 3.2`), ni comentarios que narran lo que la línea siguiente ya hace.
+- Si hace falta más de una línea para justificar algo, es una señal de que el nombre o la estructura están mal: se renombra o se extrae antes de comentar. Si es una decisión de diseño, va a `design.md`; si es una deuda, a `pending-items.md`.
+- Excepción: lo que el repo ya documenta con su propio formato (p. ej. un JSDoc público de librería, o el patrón de comentarios del módulo de referencia) se imita, no se recorta.
+- Los comentarios nuevos van en el idioma que ya usa el archivo.
+
 ### Contrato de errores HTTP (vale para toda app que se construya)
 
 Toda API que se planifique responde sus errores con el mismo contrato, el de `chaca-web-server` (`ChacaHttpException` + filtro global) y el de `freestyle-grader` (`backend/src/shared/domain/error/errors.py`, `backend/src/shared/infrastructure/http/error_handlers.py`). Si el repo ya tiene otro formato, **no se imita en silencio**: se pregunta si migrarlo o mantenerlo. **(Decisión del usuario, 2026-10-17.)**
