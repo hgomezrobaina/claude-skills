@@ -8,7 +8,7 @@ description: Crear y revisar planes de implementación (specs) en cualquier proy
 
 Esta skill cubre **desde que se entiende el pedido hasta que `tasks.md` queda aprobado**. Cuando el usuario quiera ejecutar ese `tasks.md` (o retomar uno que ya tiene tareas marcadas), eso es trabajo de la skill hermana `plan-implementation` — ofrécele cambiar a ella en ese momento, o indícale que la invoque.
 
-**Modelo:** planear corre en Claude Opus 5.5. El `model:` del frontmatter solo rige el turno en que se invoca la skill, así que al arrancar la fase 0 (y de nuevo si la conversación sigue muchos turnos después) revisa el modelo activo de la sesión y, si no es Opus 5.5, avisa al usuario y sugiere cambiarlo con `/model claude-opus-5-5` antes de seguir. **Si la sección a planear toca interfaz** (se carga `plan-ui-design`), eso corre en Claude Fable 5.2 en vez de Opus — avisa el cambio al llegar a esa sección y sugiere `/model claude-fable-5-2`, volviendo a avisar el regreso a Opus 5.5 cuando la sección de interfaz termine.
+**Modelo:** planear corre en Claude Opus 5.5. El `model:` del frontmatter solo rige el turno en que se invoca la skill, así que al arrancar la fase 0 (y de nuevo si la conversación sigue muchos turnos después) revisa el modelo activo de la sesión y, si no es Opus 5.5, avisa al usuario y sugiere cambiarlo con `/model claude-opus-5-5` antes de seguir. La sección de interfaz (`plan-ui-design`) también corre en Opus 5.5: no hay cambio de modelo.
 
 Un plan es un **spec de tres documentos más un registro de pendientes** en `docs/specs/<slug>/`:
 

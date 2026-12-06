@@ -1,16 +1,12 @@
 ---
 name: plan-ui-design
-model: claude-fable-5-2
-description: La pieza de diseño de interfaz de un plan de implementación — cómo se diseña, se documenta y se verifica una pantalla nueva dentro de una app que ya tiene su propio sistema visual y su librería de componentes. Úsala SIEMPRE que un plan (`requirements.md` → `design.md` → `tasks.md`) toque interfaz: una pantalla, un modal, un formulario, una tabla, un estado vacío o de error, un componente de la librería compartida. Se carga junto a `plan-creation` al escribir la sección de interfaz de `design.md`, junto a `plan-implementation` al escribir el código de cada componente, y sola cuando el usuario pide revisar, pulir o mejorar una pantalla existente. Obliga a levantar el sistema vigente del repo con pruebas antes de decidir nada visual, a declarar todos los estados de cada pantalla (carga, vacío, error, sin permiso, extremos de contenido) y cubrirlos en las pruebas, a tratar cada componente de la librería compartida como un contrato cuyos consumidores se buscan y se preguntan antes de tocarlo, a aplicar las reglas verificables de tipografía, espaciado, radios, color, movimiento y accesibilidad al código nuevo, y a no reportar un problema del código existente sin prueba de que es real. Enruta además a las skills globales de craft (`animate`, `choreograph`, `gestures`, `break-ui`, `mobile-native`, `pick-ui-library`, `review-animations`, y de `impeccable` solo `harden`, `clarify`, `polish`, `audit` y `critique`) sin dejar que ninguna pise el sistema visual del repo, deja `hallmark` y `stageshow` fuera de las pantallas del producto, y cubre el diseño de los **correos** del proyecto (plantilla equivalente, matriz de correos, reglas verificables del HTML de correo).
+model: claude-opus-5-5
+description: Diseño de interfaz dentro de un plan de implementación (`requirements.md` → `design.md` → `tasks.md`). Úsala SIEMPRE que un plan toque una pantalla, modal, formulario, tabla, estado vacío o de error, un correo o un componente de la librería compartida; se carga junto a `plan-creation` (sección de interfaz de `design.md`) y sola al revisar o pulir una pantalla existente. El código lo escribe `plan-ui-implementation`. Levanta el sistema visual del repo con pruebas, declara todos los estados de cada pantalla, trata la librería compartida como un contrato y aplica reglas verificables de tipografía, espaciado, color, movimiento y accesibilidad.
 ---
 
 # Diseño de interfaz en planes
 
-Esta skill es la parte visual y de interacción de un plan. No reemplaza a nadie: **se carga junto a** `plan-creation` (al diseñar) y `plan-implementation` (al implementar), que son las que mandan en el método, los documentos y las paradas.
-
-Qué resuelve: que una pantalla planificada salga con el aspecto, el comportamiento y los estados que la app ya tiene, en lugar de salir "funcionando" y visualmente a medias. Y que mejorar un componente compartido sea una decisión del usuario con sus consumidores a la vista, no un efecto colateral.
-
-**Modelo:** diseñar e implementar interfaz corre en Claude Fable 5.2, a diferencia del resto de `plan-creation` (Opus 5.5) y `plan-implementation` (Sonnet 5.5). El `model:` del frontmatter solo rige el turno en que esta skill se carga, así que justo al cargarla (planeando la sección de interfaz, o por escribir el código de un componente) revisa el modelo activo y, si no es Fable 5.2, avisa al usuario y sugiere `/model claude-fable-5-2`. Al volver al resto del plan (sección no visual), avisa el regreso al modelo de la skill que llamó (`plan-creation` o `plan-implementation`).
+Esta skill es la parte visual y de interacción de un plan: se carga junto a `plan-creation` (al diseñar), que manda en el método, los documentos y las paradas. Que la pantalla salga con el aspecto y los estados que la app ya tiene, y que tocar un componente compartido sea decisión del usuario con sus consumidores a la vista.
 
 ## Regla 0: el sistema de la app manda
 
@@ -23,9 +19,9 @@ Orden de precedencia, siempre: **token o componente del repo → la pantalla equ
 | Archivo | Para qué | Cuándo se lee |
 |---|---|---|
 | `references/ui-evidence.md` | Levantar el sistema vigente del repo con pruebas (tokens, inventario de la librería, pantalla equivalente) y, si hace falta, escribir su `DESIGN.md` | **Antes** de escribir la sección de interfaz de `design.md` |
-| `references/ui-rules.md` | Las reglas verificables: tipografía, espaciado, radios, color, estados obligatorios, layout y densidad, formularios, tablas, movimiento, accesibilidad, y los olores que son hallazgo | Al diseñar cada pantalla y al cerrar cada tarea de interfaz |
+| `references/ui-rules.md` | Índice de las reglas verificables y los olores que son hallazgo; las reglas están en `ui-rules-visual`, `-components`, `-forms-tables`, `-motion` y `-a11y` | Se abre solo el archivo de la pieza que se diseña |
 | `references/ui-findings.md` | Cuándo un problema del código existente es un hallazgo real, y cómo se toca un componente compartido (es un contrato) | Al encontrar algo mejorable, y antes de modificar la librería |
-| `references/craft-skills.md` | Qué skill global de craft se carga para cada pieza (movimiento, coreografía, gestos, datos extremos, móvil, elección de librería), con qué precedencia, y qué no autoriza ninguna | Antes de diseñar movimiento o interacción, y antes de escribir cada componente |
+| `references/craft-skills.md` | Qué skill global de craft se carga para cada pieza (movimiento, coreografía, gestos, datos extremos, móvil, elección de librería), con qué precedencia, y qué no autoriza ninguna | Solo si la pieza lleva movimiento, gesto, datos extremos, móvil o elección de librería; no se lee por defecto |
 | `references/mockup-rules.md` | El mockup HTML opcional: cuándo se ofrece, cómo se genera con los tokens reales y cómo se itera | Con `design.md` aprobado, si el plan crea o rediseña una pantalla, antes de `tasks.md` |
 | `references/email-rules.md` | Los correos: la evidencia que se levanta, las reglas verificables del HTML de correo, la matriz de correos y qué va en cada documento | Si el plan crea o cambia un correo, una notificación por correo o el layout que comparten |
 
@@ -33,7 +29,7 @@ No se repite aquí lo que ya fija `~/.claude/skills/plan-creation/references/rul
 
 ## Las skills de craft aportan, no mandan
 
-En la máquina hay skills globales de craft de interfaz: `animate`, `choreograph`, `gestures`, `animation-performance`, `emil-design-eng`, `apple-design`, `break-ui`, `mobile-native`, `pick-ui-library`, `review-animations`, `learn-taste`, `prototype`, `animation-vocabulary`, `ask-sonner`, cinco subcomandos de `impeccable` (`harden`, `clarify`, `polish`, `audit`, `critique`; el resto de esa skill queda fuera de las pantallas del producto), y las de auditoría `improve-animations`, `find-animation-opportunities` y `remove-animations`. **Se carga la que corresponde a la pieza, en el momento de escribirla**, nunca todas por si acaso.
+Hay skills globales de craft de interfaz (movimiento, gestos, datos extremos, móvil, elección de librería y cinco subcomandos de `impeccable`: `harden`, `clarify`, `polish`, `audit`, `critique`); la lista y el enrutado completos están en `references/craft-skills.md`. **Se carga la que corresponde a la pieza, en el momento de escribirla**, nunca todas por si acaso.
 
 Entran **por debajo** del sistema del repo: la precedencia pasa a ser **token o componente del repo → la pantalla equivalente → `references/ui-rules.md` → la skill de craft**. Ninguna autoriza, por sí sola, instalar una librería (eso es la regla 6: se pregunta), escribir como literal un valor de sus tablas (una curva o una duración entra como **token** del tema), ni rediseñar algo que ya existe.
 
@@ -66,7 +62,7 @@ Esto se intercala en el flujo que ya tiene esa skill; no es un flujo paralelo.
 
    **Los valores de la columna de extremos salen del catálogo de `break-ui`** (nombre larguísimo, email sin puntos de corte, nombre de una letra, campo ausente, cero ítems y miles, texto no latino, emoji, números extremos), con datos plausibles del dominio real y, cuando exista, el límite real del esquema o del contrato. Lo que no se hace es cablear en la app su toggle de datos de demostración: acá esos valores viven en la matriz y en los escenarios end-to-end. **La columna de error sale de la checklist de `impeccable harden`** (red caída, timeout, cada código HTTP que el contrato devuelve, validación, permiso, límite de peticiones, operaciones simultáneas), y los textos nuevos de cada celda se escriben con `impeccable clarify`.
 
-4. **Movimiento y accesibilidad, declarados, no improvisados.** En la sección de interfaz del diseño, dos líneas: qué se anima (con su duración y su token de curva, o **"nada"**, que es la respuesta correcta en lo que se usa cien veces al día) y qué exige la pantalla en accesibilidad (foco, teclado, anuncios, contraste de los estados nuevos). Los valores están en `references/ui-rules.md` §§ 6 y 7. Si hay movimiento de verdad —una entrada, un drawer, varios elementos que se mueven juntos, un gesto—, la decisión se toma con la skill que corresponda (`animate`, `choreograph`, `gestures`) y queda escrita con el criterio aplicado en una línea (*"gate de frecuencia de `animate`: se usa decenas de veces al día → sin animación"*); el enrutado está en `references/craft-skills.md`.
+4. **Movimiento y accesibilidad, declarados, no improvisados.** En la sección de interfaz del diseño, dos líneas: qué se anima (con su duración y su token de curva, o **"nada"**, que es la respuesta correcta en lo que se usa cien veces al día) y qué exige la pantalla en accesibilidad (foco, teclado, anuncios, contraste de los estados nuevos). Los valores están en `references/ui-rules-motion.md` (§ 6) y `ui-rules-a11y.md` (§ 7). Si hay movimiento de verdad —una entrada, un drawer, varios elementos que se mueven juntos, un gesto—, la decisión se toma con la skill que corresponda (`animate`, `choreograph`, `gestures`) y queda escrita con el criterio aplicado en una línea (*"gate de frecuencia de `animate`: se usa decenas de veces al día → sin animación"*); el enrutado está en `references/craft-skills.md`.
 
 5. **En `requirements.md`**, los criterios de aceptación de las historias que tocan interfaz incluyen los estados y el comportamiento, en lenguaje verificable: *"con el filtro aplicado y sin coincidencias, la tabla muestra el vacío de filtro con la acción de limpiar, no el vacío inicial"*. Un criterio de interfaz que no se puede comprobar mirando la pantalla no es un criterio.
 
@@ -77,24 +73,9 @@ Esto se intercala en el flujo que ya tiene esa skill; no es un flujo paralelo.
 
 7. **Si el plan manda un correo, eso también es interfaz**: se diseña con `references/email-rules.md` — la plantilla equivalente del repo citada con `archivo:línea`, la decisión por pieza sobre el layout compartido (que es un contrato), la **matriz de correos** con sus variantes, los textos exactos (asunto, preheader, cuerpo, CTA) y de dónde sale cada cadena. Que lo envíe el backend o otro equipo no exime de diseñarlo: el diseño va igual, y la implementación al handoff que use el proyecto.
 
-## Al implementar (con `plan-implementation`)
+## Al implementar
 
-- **Antes de escribir un componente**: abrir su ejemplar (el componente más parecido de la librería) y sus tokens. Se escribe con los tokens y los estilos nombrados del proyecto, nunca con valores literales.
-- **Antes de escribir una transición o un gesto**: cargar la skill que corresponde (`animate`, `choreograph`, `gestures`, o `animation-performance` si algo va a tirones) y aplicar su secuencia de decisión **con los tokens del repo**. Si hace falta un valor que el repo no tiene, se agrega como token y se dice; inline no entra.
-- **Antes de marcar `[x]` una tarea de interfaz**, la checklist corta:
-
-  - [ ] Todos los estados del componente existen: `hover` (bajo su media query), `active`, `focus-visible` con anillo visible, `disabled` con su motivo a la vista; y si es una vista de datos, `loading`, `empty`, `error`.
-  - [ ] Ningún valor fuera de escala: ni tamaño de texto, ni espaciado, ni radio, ni color literal, ni `z-index` arbitrario, ni curva inline.
-  - [ ] Solo se animan `transform` y `opacity`, sin `transition: all`, y nada se anima en lo que el usuario repite todo el día.
-  - [ ] Teclado completo: se alcanza con `Tab` en el orden visual, `Enter`/`Espacio` activa, `Escape` cierra, y el foco vuelve a su disparador al cerrar una capa.
-  - [ ] Los botones de solo icono tienen etiqueta; ningún estado se comunica solo con color; los números de una columna llevan cifras tabulares.
-  - [ ] Funciona en el ancho mínimo declarado sin desbordamiento horizontal, y con los extremos de contenido de la matriz de estados.
-  - [ ] Los textos salen del sistema de traducción del proyecto, y los que se componen de varios campos los arma el dominio, no el JSX.
-  - [ ] Si la tarea es de un correo, pasa además la checklist de `references/email-rules.md` § 4 (previsualizado y mirado, una prueba por variante de la matriz, escapado, imágenes bloqueadas, 320px, asunto y preheader).
-- **Al terminar la última tarea de interfaz de una sección**, una pasada de `impeccable polish` sobre esas pantallas, solo refinamiento y con los tokens del repo, antes de parar para la revisión del usuario.
-- **Al cerrar**, el movimiento del diff pasa además por los diez estándares de `review-animations`, y las pantallas del diff por `impeccable audit` (siempre) y `impeccable critique` (solo si el plan crea o rediseña una pantalla), como entradas extra del `/code-review` de cierre, sin guardar nada en el repo (`references/craft-skills.md` § `impeccable`). Y toda corrección visual o de movimiento que haga el usuario se convierte en regla con `learn-taste`: la regla se escribe en el perfil del proyecto o en el `DESIGN.md` del repo —nunca en una skill global— y queda como **Corrección** en el documento del spec.
-- **Si aparece algo que el diseño no previó** (un estado que nadie pensó, un componente que no encaja), **para y pregunta** — regla 1. Un estado inventado al vuelo es el que después nadie prueba.
-- **Verificación visual, si el proyecto tiene suite de navegador**: una captura por estado de la matriz, en los anchos declarados, guardadas en el `handoff/` del spec. Es la única forma de que "el estado vacío quedó bien" sea una afirmación comprobable y no una suposición.
+Lo escribe la skill `plan-ui-implementation` (Sonnet 5.5), que se carga con `plan-implementation`. Esta skill solo aporta el diseño aprobado, la matriz de estados y las reglas que esa lee.
 
 ## Al revisar una pantalla existente (sin plan)
 

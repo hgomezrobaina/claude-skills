@@ -4,7 +4,7 @@ Dos regímenes distintos, y confundirlos es el error que convierte un plan de fe
 
 | | Código que **este plan escribe** | Código que **ya existe** y el plan solo ve |
 |---|---|---|
-| Qué se le exige | La checklist completa de `ui-rules.md`, como criterio de aceptación | Nada, salvo que el problema **pase la puerta de prueba** de abajo |
+| Qué se le exige | La checklist completa de las reglas de `ui-rules.md` (índice), como criterio de aceptación | Nada, salvo que el problema **pase la puerta de prueba** de abajo |
 | Si no cumple | Se corrige antes de marcar la tarea | Se reporta; se corrige solo si entra en el alcance y el usuario lo aprueba |
 | Dónde se registra | Criterio de aceptación en `requirements.md`, verificación en `tasks.md` | `pending-items.md` (`Deuda` si es deriva del sistema, `Mejora` si es una forma mejor) |
 
