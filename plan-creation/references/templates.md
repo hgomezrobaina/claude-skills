@@ -155,6 +155,15 @@ Errores relevantes (de la cadena entrada → caso de uso → dominio):
 |---|---|---|---|
 | 409 | `entity-cannot-be-validated` | `validate-entity.ts:42` | <precondición> |
 
+## Dependencias externas
+
+<!-- Regla 10: el dominio no conoce a sus proveedores. Una fila por proveedor que el plan usa o toca.
+     Si no hay: "Ninguna." -->
+
+| Proveedor | Puerto (dominio) | Operaciones (lenguaje del dominio) | Datos que guarda el dominio | Tabla de la integración | Adaptador | Doble de prueba |
+|---|---|---|---|---|---|---|
+| <Stripe> | `PaymentGateway` (`<archivo>`) | `charge`, `refund` | monto, comisión, estado, tipo de método | `stripe_payments` (FK `payments`) | `StripePaymentGateway` | `InMemoryPaymentGateway` (éxito, rechazo, timeout) |
+
 ## <Interfaz / cliente>
 
 ### <Módulo o componente>

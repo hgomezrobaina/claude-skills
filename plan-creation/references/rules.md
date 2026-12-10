@@ -1,8 +1,8 @@
 # Reglas compartidas: creación e implementación
 
-Este archivo es el único origen de verdad de las nueve reglas (el catálogo de estilo de código de la regla 5 vive aparte, en `code-style.md`), lo lee tanto `plan-creation` (para escribir `requirements.md`/`design.md` que las respeten) como `plan-implementation` (para escribir código que las siga y para el `/code-review` de cierre). No lo dupliques: si algo cambia, cambia aquí.
+Este archivo es el único origen de verdad de las diez reglas (el catálogo de estilo de código de la regla 5 vive aparte, en `code-style.md`), lo lee tanto `plan-creation` (para escribir `requirements.md`/`design.md` que las respeten) como `plan-implementation` (para escribir código que las siga y para el `/code-review` de cierre). No lo dupliques: si algo cambia, cambia aquí.
 
-## Las nueve reglas que no se negocian
+## Las diez reglas que no se negocian
 
 ### 1. Nunca asumir: preguntar
 
@@ -143,6 +143,18 @@ La forma en que el backend habla con sus clientes a través de los controllers �
 - Esto **no autoriza a reescribir lecturas existentes fuera del alcance**: lo que ya hace N consultas y el plan no toca va a `pending-items.md` como `Deuda`, con `archivo:línea` y cómo se arreglaría.
 
 **En `/code-review` y en la relectura de cada tarea:** un contrato existente modificado en el diff sin su Decisión, un `*Response` o DTO nuevo con envoltorios genéricos, campos de más o modos, y un handler de lectura nuevo que dispare más de una consulta (un `await` de repositorio dentro de un `for`/`map`, o dos `find` seguidos para armar una respuesta) son hallazgos que se corrigen.
+
+### 10. El dominio no conoce a sus proveedores
+
+El dominio habla en términos del negocio («el usuario pagó», «se generó una respuesta con este costo», «se envió el aviso») y **nunca sabe qué proveedor lo hizo posible**: pasarela de pago, proveedor y modelo de IA, correo, SMS, almacenamiento, mapas, cualquier API de un tercero. Cada dependencia externa entra por un **puerto** (una interfaz del dominio, con nombre y lenguaje del negocio: `PaymentGateway.charge()`, `TextGenerator.generate()`) y la implementa un **adaptador** en infraestructura que traduce en los dos sentidos. Cambiar o sumar un proveedor es escribir otro adaptador, sin tocar el dominio ni sus tablas. **(Decisión del usuario, 2026-12-10.)**
+
+- **Qué guarda el dominio:** lo útil para el negocio y la estadística, en términos propios: monto, comisión, estado, tipo de método (`card`, `bank_account`), resultado, duración, tokens, costo. **Lo propio del proveedor** (sus ids, su payload crudo, sus códigos) vive en **tablas aparte de la integración**, en infraestructura, enlazadas a la entidad de dominio por su id; nunca como columnas de la tabla de dominio, ni siquiera genéricas (`external_reference`). Detalle en `data-model-rules.md` § 3.
+- **Catálogos del proveedor:** el dominio maneja sus propios conceptos (un nivel de modelo `fast` / `capable`, un costo por unidad, un tipo de canal) y **el adaptador los traduce** al modelo, precio o producto real del proveedor. Nombres de modelos, precios y endpoints viven en el adaptador o en su configuración, no en el dominio.
+- **Patrones:** puerto + adaptador (Gateway) para servicios externos, Repository para la persistencia, Strategy con selector cuando se elige proveedor en tiempo de ejecución, Anti-corruption layer cuando el modelo del proveedor es grande o distinto. El puerto se inyecta por constructor; el dominio nunca instancia un adaptador.
+- **Pruebas:** toda pieza se prueba **sin el proveedor real**. Cada puerto tiene un doble en memoria (fake) que el test controla: éxito, rechazo, timeout, respuesta inesperada. Las pruebas end-to-end simulan al proveedor (adaptador falso elegido por configuración, o el sandbox del proveedor si no hay otra forma, con Decisión). Cada fallo del proveedor que el producto maneja es un escenario de la matriz. Detalle en `test-planning.md`.
+- **En `design.md`:** sección **«Dependencias externas»**, una fila por proveedor: puerto, operaciones en lenguaje del dominio, datos que guarda el dominio, tabla de la integración, adaptador y doble de prueba. Si el plan no usa ninguno, «Ninguna».
+- **Código heredado** que nombra al proveedor en el dominio no se imita: lo nuevo entra por puerto, lo viejo va a `pending-items.md` como `Deuda` (regla 5). Si para escribir lo nuevo limpio hay que tocar lo viejo, se pregunta.
+- **En `/code-review` y en la relectura de cada tarea:** un SDK, un nombre de proveedor o un dato propio del proveedor en `domain/` (o en `application/`) es un hallazgo que se corrige. `review-diff` lo busca (`[rd: provider-in-domain]`).
 
 ## Contrato de errores HTTP (vale para toda app que se construya)
 

@@ -50,6 +50,15 @@ La matriz dice **qué** se prueba; el diagrama dice **qué hace una persona, en 
 
 Una sección `## N. Pruebas end-to-end` con tareas para: los datos sembrados y su espejo en la suite, los selectores que falten, un archivo de spec por bloque con los IDs E2E que cubre, correr la suite, y confirmar que cada test nuevo **puede fallar** (invertir la aserción una vez). La verificación de cada tarea de prueba es correr su spec, no "probar a mano".
 
+## Proveedores externos en las pruebas
+
+Ninguna prueba depende de un tercero que no controlamos (regla 10 de `rules.md`). Si el plan usa un proveedor (pago, IA, correo, SMS, almacenamiento…):
+
+- **Unitarias:** cada puerto tiene un **doble en memoria** (fake con comportamiento, no un mock por llamada) que el test configura: éxito, rechazo, timeout, respuesta inesperada o incompleta. El adaptador real se prueba aparte, contra respuestas grabadas del proveedor, solo en su traducción.
+- **End-to-end:** el proveedor se **simula** con un adaptador falso elegido por configuración del entorno de pruebas (o por el escenario sembrado). El sandbox del proveedor solo con Decisión del usuario, y nunca como única cobertura de un caso.
+- **Matriz:** cada fallo del proveedor que el producto maneja es una fila (`E2E-n` o `UT-n`): pago rechazado, proveedor caído, respuesta tardía, webhook duplicado o fuera de orden.
+- **`design.md` § Dependencias externas** nombra el doble de cada puerto; crearlo es una tarea de `tasks.md` antes de las pruebas que lo usan.
+
 ## Planificar las pruebas unitarias
 
 Las pruebas end-to-end no reemplazan a las unitarias: una regla de cálculo, una transformación, un mapper, un store o un cliente de API se protege con un test unitario rápido, y el e2e se reserva para lo que solo se ve de punta a punta. **(Decisión del usuario, 2026-11-20.)**

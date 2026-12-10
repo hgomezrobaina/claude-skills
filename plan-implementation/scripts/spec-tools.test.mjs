@@ -89,6 +89,8 @@ const SAMPLES = {
   'visual-scale': { file: 'a.tsx', hit: '<div className="p-[13px]">', miss: '<div className="p-4">' },
   'file-not-kebab': { name: 'src/utils/buildPerson.ts', ok: 'src/utils/build-person.ts' },
   'hook-ts': { name: 'src/hooks/useThing.ts', ok: 'src/hooks/useThing.tsx' },
+  'provider-in-domain': { file: 'src/payment/domain/services/report.ts', hit: '  cloverPaymentId: string;', miss: '  amount: Decimal;' },
+  'provider-file-in-domain': { name: 'src/payment/domain/services/report-clover-payment.ts', ok: 'src/payment/infrastructure/clover/clover-payment-gateway.ts' },
 };
 
 test('cada patrón global tiene muestra y salta solo donde debe', () => {

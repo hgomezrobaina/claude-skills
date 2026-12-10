@@ -16,6 +16,7 @@ Catálogo de lo que la regla 5 de `rules.md` considera mala práctica o exige al
 ## Arquitectura
 
 - **Capas:** el dominio no importa del framework, del ORM, de infraestructura ni de aplicación; la aplicación depende de puertos, no de clases concretas de infraestructura; nada de lógica de negocio en controllers, handlers HTTP, componentes o servicios de cliente.
+- **Proveedores detrás de puertos** (regla 10 de `rules.md`): ningún import de un SDK de proveedor (`stripe`, `openai`, `@anthropic-ai/sdk`, `twilio`, `postmark`, `@aws-sdk/*`…) fuera de infraestructura; ningún tipo, enum, campo, archivo ni clase del dominio o de aplicación con el nombre de un proveedor (`stripeCustomerId`, `cloverPaymentId`, `OpenAiModel`, `report-clover-payment.ts`); el puerto es una interfaz del dominio con lenguaje del negocio, se inyecta por constructor y el adaptador traduce la respuesta del proveedor a un tipo del dominio (nunca la deja pasar cruda). Modelos, precios y endpoints del proveedor viven en el adaptador. (Decisión del usuario, 2026-12-10.) `[rd: provider-in-domain]`
 - **Controller delgado:** recibe la petición, instancia el comando o la query y llama a su `execute`. Toda la lógica, incluidas las validaciones (pertenencia, existencia, permisos de dominio, estado), va en el comando. (Decisión del usuario, 2026-10-06.)
 - **Lógica como clase, no como función:** una regla o validación de negocio (`assertBelongsToDealer`) no es una función suelta ni un helper exportado: es una clase con `execute`, inyectada en quien la usa. (Decisión del usuario, 2026-10-06.)
 
@@ -101,6 +102,7 @@ Lo pasa `design.md` antes de entregarse (para lo que el diseño fija: firmas, ti
 - [ ] Ninguna función con 2+ parámetros sueltos ni tipo inline en la firma; hooks y componentes reciben un objeto y los hooks devuelven un objeto.
 - [ ] Controllers sin lógica; reglas de negocio como clases con `execute` inyectadas; servicios sin `static`; familias con el mismo contrato detrás de una interfaz y un selector que devuelve la estrategia.
 - [ ] Mappers sin `if` de validación ni `console.*`.
+- [ ] Ningún SDK ni nombre de proveedor en dominio o aplicación; cada proveedor detrás de un puerto con su adaptador y su doble de prueba.
 - [ ] Sin `any`/`unknown`/`never` sin Decisión; constantes como `enum`; enums convertidos con `switch`/`if`.
 - [ ] Strings con estructura en value objects; uniones discriminadas para datos con variantes; clases de dominio con variantes como base abstracta; lo que cada hija resuelve distinto es `abstract`.
 - [ ] Ningún `extends`/`&`/`Omit`/`Pick` entre contratos, tipos de dominio o props.
