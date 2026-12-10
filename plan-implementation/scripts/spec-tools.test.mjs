@@ -119,7 +119,7 @@ test('cada patrón global tiene muestra y salta solo donde debe', () => {
 test('brokenLinks ignora externos, anclas y código', () => {
   const dir = mkdtempSync(join(tmpdir(), 'links-'));
   writeFileSync(join(dir, 'design.md'), 'x');
-  const markdown = '[ok](./design.md#a) [web](https://x.y) [ancla](#b) `[no](./nope.md)` [roto](../../nope.md)';
+  const markdown = '[ok](./design.md#a) [web](https://x.y) [ancla](#b) `[no](./nope.md)` [roto](../../nope.md) [clip](./videos/E2E-1.mp4)';
   assert.deepEqual(brokenLinks({ file: join(dir, 'tasks.md'), markdown }), ['../../nope.md']);
 });
 

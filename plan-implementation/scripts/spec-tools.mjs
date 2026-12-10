@@ -244,7 +244,7 @@ export function findLinks({ markdown }) {
 export function brokenLinks({ file, markdown }) {
   const broken = [];
   for (const target of findLinks({ markdown })) {
-    if (/^(https?:|mailto:|#)/.test(target)) {
+    if (/^(https?:|mailto:|#)/.test(target) || /(^|\/)videos\//.test(target)) {
       continue;
     }
     const path = decodeURIComponent(target.split('#')[0].split('?')[0]);
