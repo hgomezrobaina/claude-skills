@@ -1,0 +1,27 @@
+# Búsquedas genéricas del /code-review de cierre (plan-implementation, paso 6).
+# Formato: id<TAB>modo<TAB>ruta-regex<TAB>regex<TAB>mensaje (regex de JavaScript, compatible con ERE + \s \w \b)
+#   modo added: la regex se aplica a cada línea añadida del diff (sin el '+'), en archivos cuya ruta casa ruta-regex.
+#   modo files: la regex se aplica a los nombres de archivos añadidos o renombrados.
+#   ruta-regex '-' = todos. El perfil de un proyecto agrega las suyas con --patterns.
+any-unknown-never	added	\.(ts|tsx|mts|cts)$	([:<|,(]\s*|\bas\s+)(any|unknown|never)\b	Tipo real o Decisión aprobada (code-style.md § Tipos)
+literal-type	added	\.(ts|tsx)$	\btype \w+ = ['\"]	Valores constantes → enum (code-style.md § Tipos)
+inline-type	added	\.(ts|tsx)$	\}: \{	Tipo de objeto inline en una firma → interface/type con nombre (code-style.md § Funciones)
+positional-params	added	\.(ts|tsx)$	^\s*(export (async )?function|async )?\s*\w+\(\s*\w+\s*:\s*\w+,\s*\w+	2+ parámetros sueltos → un objeto tipado (code-style.md § Funciones)
+enum-table	added	\.(ts|tsx)$	Record<[A-Z]\w*(Type|Status|Kind|Mode|Enum)\b|Object\.values\([^)]*\)\.find|\.toString\(\) ===	Conversión o comparación de enums → switch/if en una clase (code-style.md § Tipos)
+structured-string	added	\.(ts|tsx)$	`[^`]*\$\{[^}]+\}[.:/][^`]*\$\{|\.split\(|\.startsWith\(	Clave/ruta/id con estructura → value object; mensajes, logs y queries no cuentan (code-style.md § Tipos)
+untied-value	added	\.(ts|tsx)$	\b(value|data)\??: (number \| string|string \| number|number \| boolean)|typeof [a-zA-Z.]+ (===|!==) '(number|string|boolean)'	Etiqueta + valor sin atar → unión discriminada (code-style.md § Tipos)
+type-inheritance	added	\.(ts|tsx)$	\b(interface|type)\s+\w+(<[^>]*>)?\s+(extends|=\s*\w+(<[^>]*>)?\s*&)|\b(Omit|Pick|Partial)<[A-Z]\w*(Props|Request|Response|Dto|DTO)\b|\bextends \w*(Props|Request|Response|Dto|DTO)\b	Herencia entre contratos/props → campo compuesto; una clase que hereda comportamiento no cuenta (code-style.md § Tipos)
+class-union	added	\.(ts|tsx)$	type \w+ = \w+(Review|Notification|Type|Variant)\w* \||^\s+readonly kind[:=]	Unión de clases de dominio o kind puesto a mano → clase base abstracta (code-style.md § Tipos)
+override	added	\.(ts|tsx)$	\boverride\b|^\s*(protected |public )?abstract 	Releer la base: lo que cada hija resuelve distinto es abstract en la base (code-style.md § Tipos)
+static-service	added	\.(ts|tsx)$	^\s*(private |public )?static (async )?[a-zA-Z]+\(|\b[A-Z][A-Za-z]*(Resolver|Calculator|Validator|Service)\.execute\(	Servicio con static → execute de instancia; mappers y fábricas de value objects no cuentan; revisar también Strategy (code-style.md § Arquitectura)
+new-and-call	added	\.(ts|tsx)$	new [A-Za-z]\w*\([^;]*\)\.[a-zA-Z]+\(	new X().método() → variable primero; encadenados de terceros (Decimal, dayjs) no cuentan (code-style.md § Funciones)
+mapper-side-effect	added	mapper[^/]*\.ts$	console\.(warn|log|error)|^\s*if\b	Mapper con validación o efectos → clase de validación aparte (code-style.md § Arquitectura)
+optional-response	added	(dto/read/|\.response\.ts$)	^\s+\w+\?:|\|\s*undefined	Respuesta con opcional → campo: T | null y quitar el ?? null del mapper (code-style.md § Tipos)
+callback-no-on	added	\.(ts|tsx)$	^\s+(go|open\w*|close\w*|save\w*|navigate\w*|handle\w+)\??:\s*\(	Función pasada como prop/acción → onX (code-style.md § Archivos y nombres)
+prefixed-props	added	\.tsx$	^\s+(next|prev|close)[A-Z]\w*\??:	Props del mismo concepto → un objeto tipado (rules.md regla 6)
+money-arith	added	\.(ts|tsx)$	^(?!\s*(import|export) ).*(^|[^\w.-])(price|amount|total|cost|fee|balance|subtotal|tax|discount|precio|monto|saldo)\w*(\s[-+*/]=?\s|\s?[-+*/]=)	Aritmética sobre dinero → librería decimal, 2 decimales (code-style.md § Dinero)
+block-comment	added	\.(ts|tsx|js|mjs)$	^\s*/\*(?!.*\*/)	Comentario de varias líneas o JSDoc → una línea con el porqué o nada (code-style.md § Comentarios)
+shortcuts	added	\.(ts|tsx|js|mjs)$	\b(TODO|FIXME)\b|console\.log\(|eslint-disable|@ts-ignore|@ts-expect-error	Atajo prohibido (code-style.md § Duplicación y atajos)
+visual-scale	added	\.(tsx|css)$	(text|p|px|py|m|gap|w|h|z|rounded)-\[|#[0-9a-fA-F]{3,6}\b|transition:\s*all|h-screen|cubic-bezier	Valor visual fuera de escala → token del proyecto; transition por propiedades (plan-ui-design)
+file-not-kebab	files	-	(^|/)[^/]*[A-Z][^/]*\.(ts|js|mjs|cjs)$	Archivo nuevo fuera de kebab-case → renombrar y actualizar imports (code-style.md § Archivos y nombres)
+hook-ts	files	-	(^|/)use[A-Z][^/]*\.ts$	Hook con .ts → renombrar a .tsx (code-style.md § Archivos y nombres)

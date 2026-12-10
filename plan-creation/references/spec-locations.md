@@ -27,7 +27,7 @@ Dentro de `docs/specs/` (o `<repo>/docs/specs/` en un plan de un solo repo) la c
 - **El `<slug>` sigue siendo la identidad del plan:** el de las ramas, los commits y las menciones. El prefijo es solo orden y no forma parte del slug (rama `feat/analytics-reports`, no `feat/9987-analytics-reports`).
 - **No se calcula a mano:** `plan-files.sh next-slot <docs/specs>` imprime el próximo número (el más bajo que exista entre `pending/<nivel>/`, `in-progress/` y `finished/`, menos 1; 9999 si no hay ninguno).
 - **La fecha exacta de creación va en la cabecera de `requirements.md`** (`**Fecha:**`), no en el nombre.
-- **Los enlaces entre specs llevan el nombre con prefijo** (`../../finished/9950-otro-plan/requirements.md`). Al mover una carpeta de estado se corrigen los enlaces que apuntan a ella o salen de ella.
+- **Los enlaces entre specs llevan el nombre con prefijo** (`../../finished/9950-otro-plan/requirements.md`). Al mover una carpeta de estado se corrigen los enlaces que apuntan a ella o salen de ella, y `plan-files.sh links-check <spec>` (más `spec-check`) confirma que no quedó ninguno roto antes de commitear el movimiento.
 
 ## `pending/` por nivel de importancia
 

@@ -54,6 +54,21 @@
 #   plan-files.sh videos-check <spec>
 #       Falla si falta el clip de un E2E-n de los walkthrough-*.mmd, si sobra uno o
 #       si algún clip no se puede reproducir.
+#
+#   plan-files.sh review-diff <spec> [--patterns <tsv>]...
+#       Corre las búsquedas del /code-review de cierre sobre lo añadido desde la
+#       línea **Base:** de tasks.md (incluye lo no commiteado y los archivos nuevos
+#       sin seguimiento) en cada repo de la base. Patrones: scripts/review-patterns.tsv
+#       más los que pase el perfil del proyecto. Imprime señales agrupadas por regla.
+#
+#   plan-files.sh links-check <spec>
+#       Falla si algún enlace relativo de los .md del spec apunta a algo que no
+#       existe (p. ej. tras mover el spec de estado).
+#
+#   plan-files.sh spec-check <spec>
+#       Falla si la carpeta no está donde debe, si algún nombre no es kebab-case,
+#       si falta **Importancia:** o (spec ya arrancado) **Base:**, si conviven
+#       pendientes.md y pending-items.md o si aparece changed-files.md.
 
 set -euo pipefail
 
@@ -434,5 +449,7 @@ case "${1:-}" in
   videos-check)    cmd_videos_check "${2:-}" ;;
   next-slot)       cmd_next_slot "${2:-}" ;;
   next-todo-slot)  cmd_next_todo_slot "${2:-}" ;;
-  *)      echo "Uso: $0 base [raíz] | diagrams <spec> | diagrams-check <spec> | demo-install <frontend> [--force] | demo-check <frontend> | videos <spec> <frontend> [specs…] | videos-check <spec> | next-slot <docs/specs> | next-todo-slot <docs/todo>" >&2; exit 1 ;;
+  review-diff|links-check|spec-check)
+                   node "$(dirname "${BASH_SOURCE[0]}")/spec-tools.mjs" "$@" ;;
+  *)      echo "Uso: $0 base [raíz] | diagrams <spec> | diagrams-check <spec> | demo-install <frontend> [--force] | demo-check <frontend> | videos <spec> <frontend> [specs…] | videos-check <spec> | next-slot <docs/specs> | next-todo-slot <docs/todo> | review-diff <spec> [--patterns <tsv>] | links-check <spec> | spec-check <spec>" >&2; exit 1 ;;
 esac
