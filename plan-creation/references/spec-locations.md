@@ -44,6 +44,24 @@ Dentro de `docs/specs/` (o `<repo>/docs/specs/` en un plan de un solo repo) la c
 - **Al pasar a `in-progress/`** la carpeta sale del nivel y queda plana; la importancia sigue anotada en `requirements.md`. `in-progress/` y `finished/` no se agrupan por nivel.
 - **Un spec sin importancia no puede crearse:** la fase 0 la pregunta siempre.
 
+## `todo/`: pendientes sin plan
+
+`docs/todo/` (hermana de `docs/specs/`) guarda lo que se decidió hacer después y todavía no tiene plan: una mejora que salió de un `pending-items.md`, una idea, un hueco anotado. Se organiza **igual que `pending/`**, porque solo hay pendientes: **(Decisión del usuario, 2026-12-10.)**
+
+```
+docs/todo/
+├── 1-urgent/<orden>-<slug>/todo.md
+├── 2-medium/<orden>-<slug>/todo.md
+└── 3-low/<orden>-<slug>/todo.md
+```
+
+- **La prioridad se pregunta siempre** (`urgente` / `media` / `baja`) al crear un todo, igual que la importancia de un plan: nunca se asume ni se deja una carpeta por defecto. Cada todo lleva en su cabecera `- **Prioridad:** <urgente|media|baja>` con la Decisión del usuario que la fijó.
+- **Cada todo es una carpeta `<orden>-<slug>/`** con un `todo.md` adentro (nombres en inglés y kebab-case, como todo en `docs/`). El `<orden>` son 4 dígitos de un **contador propio descendente** (9999, 9998…), independiente del de los specs, igual que en "Orden dentro de cada carpeta": el número más bajo es el último que se creó y queda arriba. No se calcula a mano: `plan-files.sh next-todo-slot <docs/todo>`.
+- **El número no se reasigna.** Si la prioridad cambia, la carpeta se mueve al otro nivel conservando su prefijo y se actualiza `**Prioridad:**` en el mismo commit.
+- **Cuando un todo se convierte en plan, el todo se elimina** (la carpeta completa, con `git rm`, en el mismo commit en que el plan queda creado). El plan nace con su propio `<orden>` y su importancia (se pregunta de nuevo; puede heredar la prioridad del todo si el usuario lo confirma) y su `requirements.md` anota de qué todo salió, en texto, sin enlace. Un todo nunca queda vivo apuntando a un plan.
+- **Los enlaces a un todo llevan la ruta completa** (`docs/todo/<nivel>/<orden>-<slug>/todo.md`). Desde un todo, `docs/specs/` queda a `../../../specs/`.
+- **Un todo que no se hará** se borra igual, con la razón en el mensaje de commit.
+
 ## `handoff/`
 
 **Todo lo que el plan produzca para otro equipo va en `handoff/`, dentro de la carpeta del plan** (`docs/specs/<estado>/<orden>-<slug>/handoff/`): el documento de encargo, una propuesta técnica, un reporte de defecto, la respuesta a un handoff ajeno, y los PDF si el perfil del proyecto los pide. Nunca en una carpeta por tema fuera de `docs/specs/`, nunca sueltos en la raíz del plan mezclados con los cuatro documentos principales. **(Decisión del usuario, 2026-11-12.)** El motivo es doble: un informe guardado lejos pierde el rastro del trabajo del que nació, y sus enlaces al plan se pudren cada vez que el plan cambia de carpeta de estado. Adentro, los enlaces al propio plan son `../requirements.md` y el plan enlaza al informe como `./handoff/<archivo>`, así que mover el plan de estado no rompe ninguno de los dos. Si el plan entrega a más de un equipo, los documentos conviven en ese mismo `handoff/`, cada uno con su destinatario en la cabecera, y un `README.md` ahí adentro dice qué es cada uno y qué se espera. Al mover un plan de estado, `handoff/` se mueve con él sin tocar nada adentro.
